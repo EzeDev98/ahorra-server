@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/** Endpoint that returns the signed-in user's day status. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

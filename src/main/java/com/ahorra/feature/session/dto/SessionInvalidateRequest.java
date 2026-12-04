@@ -6,21 +6,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Body for POST /admin/sessions/invalidate-by-username - pushed by
- * internal-auth (SyncPointSessionClient) the moment an admin uses
- * "Logout all sessions" there, so this app's own user_sessions row is
- * freed immediately instead of waiting on the next login attempt's
- * lazy /auth/session-status pull.
- *
- * @see AdminSessionController
- */
+/** Body of POST /admin/sessions/invalidate-by-username, sent by internal-auth-server. */
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class SessionInvalidateRequest {
 
-    /** The internal-auth username, i.e. this app's own User#username - not the phone number. */
     private String username;
 }

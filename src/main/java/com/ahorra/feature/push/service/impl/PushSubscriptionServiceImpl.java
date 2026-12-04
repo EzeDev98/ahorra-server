@@ -15,6 +15,7 @@ import java.util.List;
 
 import static com.ahorra.common.constants.GeneralConstants.MAX_PUSH_DEVICES;
 
+/** Saves and deletes push subscriptions and stores the reminder setting on the user. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -34,7 +35,6 @@ public class PushSubscriptionServiceImpl implements PushSubscriptionService {
         subscription.setAuth(request.keys().auth());
         pushSubscriptionRepository.save(subscription);
 
-        // Keep the newest devices only, so a user cannot pile up records.
         List<PushSubscription> devices = pushSubscriptionRepository.findAllByUserIdOrderByIdAsc(userId);
         for (int i = 0; i < devices.size() - MAX_PUSH_DEVICES; i++) {
             pushSubscriptionRepository.delete(devices.get(i));

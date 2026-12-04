@@ -6,17 +6,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Body for the destructive data wipe.
- *
- * @see AdminResetController
- */
+/** Body for the data wipe endpoint. */
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class WipeRequest {
 
-    /** Must equal the required confirmation phrase, or the request is rejected. */
     private String confirmation;
 }

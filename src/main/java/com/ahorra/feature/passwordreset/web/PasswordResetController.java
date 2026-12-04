@@ -19,6 +19,7 @@ import java.time.Duration;
 import static com.ahorra.common.constants.GeneralConstants.MAX_RESET_PASSWORD_REQUEST;
 import static com.ahorra.common.constants.GeneralConstants.RESET_PASSWORD_RATE_LIMIT_DURATION;
 
+/** Public endpoints for requesting, verifying and completing a password reset. */
 @RestController
 @RequestMapping("${app.title}/password-reset")
 @Tag(name = "Password Reset API", description = "Phone-number OTP based password reset flow")

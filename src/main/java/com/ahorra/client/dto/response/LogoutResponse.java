@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Result returned to the client after signing out. */
 @Getter
 @Setter
 @AllArgsConstructor

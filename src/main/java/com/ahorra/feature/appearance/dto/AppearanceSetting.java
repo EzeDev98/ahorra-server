@@ -3,9 +3,6 @@ package com.ahorra.feature.appearance.dto;
 import com.ahorra.feature.user.enums.ThemeMode;
 import jakarta.validation.constraints.NotNull;
 
-/**
- * The user's saved appearance. On a read, theme is null when they have never chosen one.
- * On a write, theme is required.
- */
+/** The user's saved theme. Null on a read when they have never chosen one. */
 public record AppearanceSetting(@NotNull ThemeMode theme) {
 }

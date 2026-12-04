@@ -9,12 +9,11 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+/** Database access for income records. */
 public interface IncomeHistoryRepository extends JpaRepository<IncomeHistory, Long> {
 
-    /** The current (open-ended) record, if the user has stated an income. */
     Optional<IncomeHistory> findByUserIdAndEffectiveToIsNull(Long userId);
 
-    /** The record that applied on the given day (effectiveTo is exclusive). */
     @Query("""
             select i from IncomeHistory i
             where i.userId = :userId
@@ -23,6 +22,5 @@ public interface IncomeHistoryRepository extends JpaRepository<IncomeHistory, Lo
             """)
     Optional<IncomeHistory> findActiveOn(@Param("userId") Long userId, @Param("day") LocalDate day);
 
-    /** Full history, newest first. */
     List<IncomeHistory> findAllByUserIdOrderByEffectiveFromDesc(Long userId);
 }

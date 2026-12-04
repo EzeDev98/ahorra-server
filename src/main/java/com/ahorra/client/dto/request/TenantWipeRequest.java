@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** App id and confirmation phrase sent to internal-auth-server to wipe Ahorra's records there. */
 @Getter
 @Setter
 @NoArgsConstructor

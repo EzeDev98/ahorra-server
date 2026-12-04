@@ -11,23 +11,7 @@ import java.time.format.DateTimeParseException;
 
 import static com.ahorra.common.constants.GeneralConstants.DATE_FORMAT;
 
-/**
- * Validates new-user registration requests.
- * <p>
- * Extracted from the original grab-bag validator as part of the SOLID
- * refactor — that class validated six unrelated domains (registration,
- * PIN setting, password reset, OTP format, transactions, and a generic
- * required-fields check) in one place, despite no consumer ever needing
- * more than one of those domains. This class holds exactly the
- * registration rules, used only by {@code UserServiceImpl}. No rule
- * changed during the move.
- * <p>
- * Date of birth is validated here, not in {@code UserServiceImpl#createUser},
- * specifically so it fails before {@code authClient.register(...)} is ever
- * called: that internal-auth-server call creates a real account and sends
- * a real verification OTP, so a bad date format or an under-18 date must
- * never be discovered only after that account already exists.
- */
+/** Validates new user registration requests. */
 @Component
 public class RegistrationValidator {
 

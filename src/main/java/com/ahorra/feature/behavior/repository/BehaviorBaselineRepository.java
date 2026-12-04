@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
+/** Database access for spending baselines. */
 public interface BehaviorBaselineRepository extends JpaRepository<BehaviorBaseline, Long> {
 
     Optional<BehaviorBaseline> findByUserIdAndCategoryIdAndWindowDaysAndDayType(Long userId, Long categoryId, int windowDays, DayType dayType);

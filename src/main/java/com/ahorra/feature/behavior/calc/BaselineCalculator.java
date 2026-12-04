@@ -6,17 +6,15 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 
-/** Layer 1: statistical baseline (mean, sample standard deviation, z-score). */
+/** Calculates the statistical baseline of daily spend: mean, sample standard deviation and z-score. */
 @Component
 public class BaselineCalculator {
 
-    /** Days of history at which confidence reaches 1.0. */
     public static final int FULL_CONFIDENCE_DAYS = 30;
 
     public record Stats(double mean, double stdDev, int sampleSize) {
     }
 
-    /** Zero-spend days must be passed in as zeros; they are real data points. */
     public Stats stats(List<BigDecimal> values) {
         int sampleSize = values.size();
         if (sampleSize == 0) {
@@ -34,13 +32,11 @@ public class BaselineCalculator {
         return new Stats(mean, Math.sqrt(sumSquares / (sampleSize - 1)), sampleSize);
     }
 
-    /** confidence = min(days_observed / 30, 1). */
     public BigDecimal confidence(int daysObserved) {
         double confidenceRatio = Math.min(daysObserved / (double) FULL_CONFIDENCE_DAYS, 1.0);
         return BigDecimal.valueOf(confidenceRatio).setScale(3, RoundingMode.HALF_UP);
     }
 
-    /** Null when there is too little data or no spread to measure against. */
     public Double zScore(BigDecimal amount, Stats stats) {
         if (stats.sampleSize() < 2 || stats.stdDev() <= 0) {
             return null;

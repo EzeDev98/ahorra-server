@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Comparator;
 import java.util.List;
 
+/** Endpoint that lists the signed-in user's categories. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")
@@ -22,7 +23,6 @@ public class CategoryController {
     private final LookupCacheService lookupCacheService;
     private final CurrentUserService currentUserService;
 
-    /** The user's active categories as { id, name }, sorted by name, for the client's category picker. */
     @GetMapping("/categories")
     public ResponseEntity<List<LookupItem>> list() {
         Long userId = currentUserService.getCurrentUser().getId();

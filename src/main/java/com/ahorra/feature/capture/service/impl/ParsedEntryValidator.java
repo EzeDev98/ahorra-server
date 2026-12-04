@@ -18,10 +18,7 @@ import java.util.List;
 import static com.ahorra.common.constants.GeneralConstants.*;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/**
- * Deterministic checks on the AI's output. Nothing the model says is trusted:
- * amounts, dates, flow and record names are all verified here in code.
- */
+/** Checks the parser's output in code: amounts, dates, flow and record names. */
 @Component
 public class ParsedEntryValidator {
 
@@ -88,7 +85,6 @@ public class ParsedEntryValidator {
         return clean;
     }
 
-    /** Missing, unreadable, or future dates fall back to today. */
     private LocalDate resolveDate(String value, LocalDate today) {
         if (value == null) {
             return today;

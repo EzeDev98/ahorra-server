@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_PRECISION;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/** One category line of a stored report, for either the day or the whole period. */
+/** One category line of a stored report, for the day or for the period. */
 @Getter
 @Setter
 @Entity
@@ -45,7 +45,6 @@ public class DailyReportCategory {
     @Column(name = "share_percent", nullable = false, precision = 6, scale = 2)
     private BigDecimal sharePercent;
 
-    /** Only set for PERIOD lines: this category's proportional share of the overspend. */
     @Column(name = "attributed_excess", precision = MONETARY_PRECISION, scale = MONETARY_SCALE)
     private BigDecimal attributedExcess;
 }

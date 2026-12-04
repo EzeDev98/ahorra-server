@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+/** Endpoint that transcribes an uploaded voice recording. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

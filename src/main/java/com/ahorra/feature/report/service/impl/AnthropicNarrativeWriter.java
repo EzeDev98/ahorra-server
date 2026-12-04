@@ -19,11 +19,7 @@ import org.springframework.web.client.RestTemplate;
 
 import java.time.Duration;
 
-/**
- * Asks the model to phrase finished facts as one paragraph. It is given only
- * pre-formatted figures and told to copy them exactly; whatever it returns is
- * checked by NarrativeGuard before it is ever stored.
- */
+/** Asks an Anthropic model to phrase finished report facts as one paragraph. */
 @Slf4j
 @Component
 public class AnthropicNarrativeWriter implements NarrativeWriter {

@@ -9,10 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
-/**
- * A spending/income category tag (e.g. Food, Transport). Inferred by the AI per
- * transaction, editable by the user. Scoped to a single user.
- */
+/** A spending or income category that belongs to one user. */
 @Getter
 @Setter
 @Entity

@@ -13,6 +13,7 @@ import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+/** Closes the local session and signs the user out of internal-auth-server. */
 @Slf4j
 @Service
 public class LogoutServiceImpl implements LogoutService {

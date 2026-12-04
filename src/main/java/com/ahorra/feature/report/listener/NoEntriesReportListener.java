@@ -10,15 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
-/**
- * Stores the "No entries logged today" record when a day closes with nothing
- * in the ledger. Deliberately a plain (synchronous) listener, not an
- * after-commit one: it runs inside the transaction that closes the day, so a
- * day can never close without its record.
- *
- * <p>The wording states an absence of logging, never a spend total: the app
- * only knows nothing was entered, not that nothing was spent.
- */
+/** Stores the no-entries report when a day closes with nothing in the ledger. */
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -31,7 +23,6 @@ public class NoEntriesReportListener {
 
     @EventListener
     public void onDayClosed(DayClosedEvent event) {
-        // A retroactive close means the day had pending entries, so it has entries.
         if (event.retroactive()) {
             return;
         }

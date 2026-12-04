@@ -15,10 +15,7 @@ import java.time.LocalDateTime;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_PRECISION;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/**
- * A recurring cost the user must pay regardless of daily spending (rent, data, electricity).
- * Scoped to a single user. Switching one off keeps it on record without counting it.
- */
+/** A recurring cost the user must pay whatever they spend day to day. */
 @Getter
 @Setter
 @Entity

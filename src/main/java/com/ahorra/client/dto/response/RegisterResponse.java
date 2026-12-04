@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** The user id and username internal-auth-server returns after registration. */
 @Getter
 @Setter
 @NoArgsConstructor

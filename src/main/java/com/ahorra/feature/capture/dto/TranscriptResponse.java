@@ -1,5 +1,5 @@
 package com.ahorra.feature.capture.dto;
 
-/** The words heard in a recording. Nothing is saved: the client shows them for review, then sends them as a normal entry. */
+/** The words heard in a voice recording. */
 public record TranscriptResponse(String text) {
 }

@@ -17,11 +17,7 @@ import java.time.ZoneId;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Admin-only maintenance. Re-runs, for one user, the same catch-up work the
- * nightly job does: close any days that are ready, backfill missing reports,
- * and refresh baselines and habits. Every step is idempotent.
- */
+/** Admin endpoint that reruns day closing, report backfill and behavior refresh for one user. */
 @RestController
 @RequestMapping("${app.title}")
 @Tag(name = "Admin Maintenance API", description = "Admin-only operations for repairing a user's derived data")

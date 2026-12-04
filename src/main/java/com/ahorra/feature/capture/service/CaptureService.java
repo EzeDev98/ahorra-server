@@ -5,12 +5,8 @@ import com.ahorra.feature.capture.dto.PendingEntryResponse;
 
 import java.util.List;
 
+/** Stores the user's input, parses it and stages the result as pending entries. */
 public interface CaptureService {
 
-    /**
-     * Stores the raw input, parses it, and saves the result as a PENDING
-     * entry awaiting confirmation. Does NOT post anything to the ledger.
-     * Retrying with the same clientRequestId returns the existing entry.
-     */
     List<PendingEntryResponse> capture(Long userId, CaptureRequest request);
 }

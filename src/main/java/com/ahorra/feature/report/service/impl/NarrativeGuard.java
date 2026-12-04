@@ -7,11 +7,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Rejects a model-written paragraph unless every number in it is one the backend
- * computed. This is what keeps the report from ever showing a figure the model
- * invented, rounded, or calculated for itself.
- */
+/** Rejects a model-written paragraph unless every number in it was computed by the server. */
 public final class NarrativeGuard {
 
     static final int MAX_LENGTH = 900;

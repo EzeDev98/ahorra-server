@@ -3,6 +3,7 @@ package com.ahorra.common.constants;
 import java.math.BigDecimal;
 import java.time.Duration;
 
+/** Constants shared across the application. */
 public class GeneralConstants {
 
     public static final String GENERIC_DOWNSTREAM_ERROR = "internal-auth-server request failed";
@@ -79,7 +80,6 @@ public class GeneralConstants {
 
     public static final int MAX_PUSH_DEVICES = 10;
 
-    /** The largest voice recording accepted, about two minutes of browser audio. The client stops at one minute. */
     public static final int MAX_VOICE_BYTES = 2 * 1024 * 1024;
 
     public static final int PIN_LENGTH = 6;

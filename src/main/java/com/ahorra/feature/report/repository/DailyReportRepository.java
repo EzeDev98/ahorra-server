@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+/** Database access for daily reports. */
 public interface DailyReportRepository extends JpaRepository<DailyReport, Long> {
 
     boolean existsByUserIdAndReportDate(Long userId, LocalDate reportDate);

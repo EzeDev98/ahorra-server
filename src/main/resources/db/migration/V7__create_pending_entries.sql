@@ -1,4 +1,3 @@
--- Idempotency key for capture retries (optional, client-supplied).
 ALTER TABLE raw_entries ADD COLUMN client_request_id VARCHAR(100);
 
 CREATE UNIQUE INDEX uk_raw_entries_user_client_request

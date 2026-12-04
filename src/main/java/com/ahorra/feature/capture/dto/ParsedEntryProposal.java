@@ -6,11 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * A validated proposal built from the user's raw input. Category and account
- * ids are only set when the AI's suggested name matched one of the user's own
- * records; otherwise they are null and the name is null too.
- */
+/** A validated proposal built from the user's input, with ids set only for names that matched. */
 public record ParsedEntryProposal(
         Long rawEntryId,
         FlowDirection flow,

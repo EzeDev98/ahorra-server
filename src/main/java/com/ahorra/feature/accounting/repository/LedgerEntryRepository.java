@@ -13,18 +13,13 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+/** Database access for ledger entries and the spend totals read from them. */
 public interface LedgerEntryRepository extends JpaRepository<LedgerEntry, Long> {
     Optional<LedgerEntry> findByIdAndUserId(Long id, Long userId);
     List<LedgerEntry> findAllByUserIdAndEntryDate(Long userId, LocalDate entryDate);
 
-    /** Number of posted ledger entries (any kind) on a day. */
     long countByUserIdAndEntryDate(Long userId, LocalDate entryDate);
 
-    /**
-     * Confirmed spend per day: the sum of DEBIT lines on the user's expense
-     * accounts. Only days that have spend appear; zero-filling is done by
-     * DailySpendService.
-     */
     @Query("""
             select new com.ahorra.feature.day.dto.DaySpend(e.entryDate, sum(t.amount))
             from TransactionEntry t join t.ledgerEntry e
@@ -40,7 +35,6 @@ public interface LedgerEntryRepository extends JpaRepository<LedgerEntry, Long> 
                                  @Param("from") LocalDate from,
                                  @Param("to") LocalDate to);
 
-    /** Confirmed spend per category over a date range (null category id = uncategorized). */
     @Query("""
             select new com.ahorra.feature.income.dto.CategorySpendRow(e.categoryId, sum(t.amount))
             from TransactionEntry t join t.ledgerEntry e

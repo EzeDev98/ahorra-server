@@ -1,12 +1,9 @@
--- A pending entry can now be discarded (soft: the row and its raw input stay for audit).
 ALTER TABLE pending_entries ADD COLUMN discarded_at TIMESTAMP;
 
 ALTER TABLE pending_entries DROP CONSTRAINT ck_pending_entries_status;
 ALTER TABLE pending_entries
     ADD CONSTRAINT ck_pending_entries_status CHECK (status IN ('PENDING', 'CONFIRMED', 'EDITED', 'DISCARDED'));
 
--- Lifecycle rule: PENDING has no ledger link and no discard time, CONFIRMED/EDITED always have a ledger link,
--- DISCARDED has a discard time and never a ledger link.
 ALTER TABLE pending_entries DROP CONSTRAINT ck_pending_entries_lifecycle;
 ALTER TABLE pending_entries
     ADD CONSTRAINT ck_pending_entries_lifecycle CHECK (

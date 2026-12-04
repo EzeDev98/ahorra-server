@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/** One stored report in full. Fields that do not apply to a NO_ENTRIES report are null. */
+/** One stored daily report in full. */
 public record DailyReportResponse(
         LocalDate date,
         ReportKind kind,

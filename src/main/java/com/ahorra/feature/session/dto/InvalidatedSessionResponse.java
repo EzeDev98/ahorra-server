@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Result of closing a user's session. */
 @Getter
 @Setter
 @AllArgsConstructor

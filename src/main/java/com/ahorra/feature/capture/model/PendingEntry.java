@@ -18,11 +18,7 @@ import java.util.List;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_PRECISION;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/**
- * A parsed entry staged for the user's confirmation. It is NOT part of the
- * ledger: only confirming it creates real double-entry rows. Always tied to
- * the raw input it was parsed from.
- */
+/** A parsed entry waiting for the user's confirmation. It is not part of the ledger. */
 @Getter
 @Setter
 @Entity
@@ -64,7 +60,6 @@ public class PendingEntry {
     @Column(name = "status", nullable = false, length = 20)
     private PendingStatus status = PendingStatus.PENDING;
 
-    /** The ledger entry this was posted as. Null until confirmed. */
     @Column(name = "ledger_entry_id")
     private Long ledgerEntryId;
 
@@ -82,7 +77,6 @@ public class PendingEntry {
     @OrderBy("position ASC")
     private List<PendingEntryItem> items = new ArrayList<>();
 
-    /** Moves PENDING to CONFIRMED (or EDITED when the user changed it first). One-way. */
     public void markPosted(Long ledgerEntryId, boolean edited) {
         if (status != PendingStatus.PENDING) {
             throw new IllegalStateException("Only a PENDING entry can be confirmed");
@@ -92,7 +86,6 @@ public class PendingEntry {
         this.confirmedAt = LocalDateTime.now();
     }
 
-    /** Moves PENDING to DISCARDED. Nothing was ever posted, so there is nothing to reverse. */
     public void markDiscarded() {
         if (status != PendingStatus.PENDING) {
             throw new IllegalStateException("Only a PENDING entry can be discarded");
@@ -101,7 +94,6 @@ public class PendingEntry {
         this.discardedAt = LocalDateTime.now();
     }
 
-    /** Moves DISCARDED back to PENDING, on the given date (the undo of a discard). */
     public void restore(LocalDate date) {
         if (status != PendingStatus.DISCARDED) {
             throw new IllegalStateException("Only a DISCARDED entry can be restored");

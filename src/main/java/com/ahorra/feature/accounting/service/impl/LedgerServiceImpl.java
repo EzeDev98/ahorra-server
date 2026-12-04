@@ -25,6 +25,7 @@ import java.util.stream.Collectors;
 
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
+/** Validates a proposed entry and writes its header and lines to the ledger. */
 @Slf4j
 @Service
 public class LedgerServiceImpl implements LedgerService {

@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Body for changing a PIN: the old PIN and the new one, entered twice. */
 @Getter
 @Setter
 @NoArgsConstructor

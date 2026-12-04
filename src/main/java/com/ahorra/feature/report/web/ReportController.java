@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDate;
 import java.util.List;
 
+/** Endpoints for reading daily reports. */
 @RestController
 @RequestMapping("${app.title}")
 @RequiredArgsConstructor
@@ -24,7 +25,6 @@ public class ReportController {
     private final ReportQueryService reportQueryService;
     private final CurrentUserService currentUserService;
 
-    /** Newest-first summaries. Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD, default last 30 days. */
     @GetMapping("/report/daily")
     public ResponseEntity<List<DailyReportSummary>> history(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,

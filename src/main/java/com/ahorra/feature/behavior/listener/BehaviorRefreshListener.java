@@ -9,10 +9,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-/**
- * Refreshes the user's baselines and habits once a day-close has committed. A
- * failure here is logged and never affects the close itself.
- */
+/** Refreshes the user's baselines and habits after a day closes. */
 @Slf4j
 @Component
 public class BehaviorRefreshListener {

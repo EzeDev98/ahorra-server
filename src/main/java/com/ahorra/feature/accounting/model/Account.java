@@ -10,6 +10,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
+/** One of a user's ledger accounts. */
 @Getter
 @Setter
 @Entity
@@ -35,7 +36,6 @@ public class Account {
     @Column(name = "is_active", nullable = false)
     private boolean active = true;
 
-    /** True for accounts created by default (e.g. Cash); these should not be deleted by the user. */
     @Column(name = "is_system", nullable = false)
     private boolean system = false;
 

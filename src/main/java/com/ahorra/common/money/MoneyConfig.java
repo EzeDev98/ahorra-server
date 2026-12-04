@@ -3,6 +3,7 @@ package com.ahorra.common.money;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+/** Precision, scale and rounding mode used for every monetary amount. */
 public class MoneyConfig {
 
     public static final int MONETARY_PRECISION = 15;

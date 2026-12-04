@@ -10,11 +10,7 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * The recorded outcome of one user's calendar day. A day that was suspended
- * and later cleared keeps its suspendedAt, which is what marks its eventual
- * close as retroactive.
- */
+/** The recorded outcome of one user's calendar day. */
 @Getter
 @Setter
 @Entity

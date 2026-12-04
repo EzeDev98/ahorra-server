@@ -3,6 +3,7 @@ package com.ahorra.feature.passwordreset.constants;
 import lombok.Getter;
 import lombok.Setter;
 
+/** Password reset OTP settings: length, expiry, maximum attempts and resend cooldown. */
 @Getter
 @Setter
 public class PasswordOtp {

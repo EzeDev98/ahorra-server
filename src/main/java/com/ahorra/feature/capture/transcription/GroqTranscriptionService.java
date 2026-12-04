@@ -22,11 +22,7 @@ import org.springframework.web.client.RestTemplate;
 import java.time.Duration;
 import java.util.Locale;
 
-/**
- * Transcribes with Whisper on Groq, through Groq's OpenAI-style audio transcription API. It uses the same Groq key
- * as the entry parser. The language is detected from the audio. The recording lives in memory for the length of the
- * call only.
- */
+/** Transcribes recordings with Whisper through Groq's audio transcription API. */
 @Slf4j
 @Service
 public class GroqTranscriptionService implements TranscriptionService {
@@ -95,7 +91,6 @@ public class GroqTranscriptionService implements TranscriptionService {
         }
     }
 
-    /** Groq decides how to decode the file from its extension, so match it to what the browser recorded. */
     private static String extensionFor(String contentType) {
         String type = contentType == null ? "" : contentType.toLowerCase(Locale.ROOT);
         if (type.contains("mp4") || type.contains("aac") || type.contains("m4a")) return ".m4a";

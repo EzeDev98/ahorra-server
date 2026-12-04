@@ -16,10 +16,7 @@ import java.time.LocalDateTime;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_PRECISION;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/**
- * A recurring, low-variance spending pattern. Persistent: one row per user and
- * category, updated as the pattern strengthens, drifts or lapses.
- */
+/** A recurring, low-variance spending pattern, kept as one row per user and category. */
 @Getter
 @Setter
 @Entity

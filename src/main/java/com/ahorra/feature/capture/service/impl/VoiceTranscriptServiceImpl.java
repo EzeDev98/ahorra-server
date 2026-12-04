@@ -16,11 +16,7 @@ import java.util.Locale;
 import static com.ahorra.common.constants.GeneralConstants.MAX_TEXT_LENGTH;
 import static com.ahorra.common.constants.GeneralConstants.MAX_VOICE_BYTES;
 
-/**
- * Not @Transactional: no database connection is held open while waiting on the network. The recording is read into
- * memory, sent for transcription and dropped. Nothing is saved here; the person checks the text and sends it as a
- * normal entry with source VOICE, so confirmation still works exactly as for typed entries.
- */
+/** Checks a recording, sends it for transcription and returns the text without saving anything. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -42,7 +38,6 @@ public class VoiceTranscriptServiceImpl implements VoiceTranscriptService {
             throw new BadRequestException("That file is not a voice recording.");
         }
 
-        // A gated day cannot capture anything, so do not pay for a transcription it would refuse.
         dayGateService.assertNotGated(userId);
 
         byte[] bytes;

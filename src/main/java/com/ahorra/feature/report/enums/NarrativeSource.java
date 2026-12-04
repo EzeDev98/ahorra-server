@@ -1,8 +1,7 @@
 package com.ahorra.feature.report.enums;
 
+/** Whether a report's paragraph was written by the model or by the template. */
 public enum NarrativeSource {
-    /** Paragraph written by the model and verified against the computed facts. */
     AI,
-    /** Deterministic paragraph, used when the model failed or its output could not be verified. */
     TEMPLATE
 }

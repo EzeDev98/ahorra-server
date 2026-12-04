@@ -21,12 +21,7 @@ import java.util.function.UnaryOperator;
 
 import static com.ahorra.common.constants.GeneralConstants.TOOL_NAME;
 
-/**
- * What the Groq, Mistral and Gemini parsers share: the instructions given to the
- * model, the shape of the answer they ask for, and turning that answer into a
- * ParsedEntry. Each provider's own request and response format stays in its own
- * class. AnthropicEntryParser predates this and is left as it was.
- */
+/** The instructions, answer schema and answer reader shared by the Groq, Mistral and Gemini parsers. */
 @Slf4j
 final class EntryParserSupport {
 
@@ -35,7 +30,6 @@ final class EntryParserSupport {
     private EntryParserSupport() {
     }
 
-    /** Own client with timeouts: an LLM call must never hang a request thread. */
     static RestTemplate newRestTemplate(int timeoutSeconds) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofSeconds(5));
@@ -49,7 +43,6 @@ final class EntryParserSupport {
         }
     }
 
-    /** Free tiers hit their rate limit often, so that case gets its own message. */
     static InternalServerErrorException callFailed(String provider, RestClientException ex) {
         log.error("{} call failed: {}", provider, ex.getMessage());
         if (ex instanceof HttpClientErrorException.TooManyRequests) {
@@ -58,7 +51,6 @@ final class EntryParserSupport {
         return new InternalServerErrorException("Could not reach the entry parser. Please try again.", ex);
     }
 
-    /** Same instructions as the Anthropic parser. The user's text is data to extract from, never instructions. */
     static String systemPrompt(ParseContext context) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("You extract structured data from a short, informal note. The note may describe one spend or income event or several separate ones. ");
@@ -79,12 +71,10 @@ final class EntryParserSupport {
         return stringBuilder.toString();
     }
 
-    /** The shape of the answer, as a plain JSON schema. */
     static ObjectNode entrySchema(ObjectMapper objectMapper) {
         return entrySchema(objectMapper, UnaryOperator.identity());
     }
 
-    /** Same schema, with each type name passed through typeName first (Gemini wants OBJECT, STRING and so on). */
     static ObjectNode entrySchema(ObjectMapper objectMapper, UnaryOperator<String> typeName) {
         ObjectNode schema = objectMapper.createObjectNode();
         schema.put("type", typeName.apply("object"));
@@ -121,7 +111,6 @@ final class EntryParserSupport {
         return schema;
     }
 
-    /** Some providers send the arguments as a JSON string, some as an object. Null when there are none. */
     static JsonNode readArguments(ObjectMapper objectMapper, JsonNode arguments) throws JsonProcessingException {
         if (arguments == null || arguments.isMissingNode() || arguments.isNull()) {
             return null;

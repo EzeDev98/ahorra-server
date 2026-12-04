@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Endpoint that captures a new entry. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

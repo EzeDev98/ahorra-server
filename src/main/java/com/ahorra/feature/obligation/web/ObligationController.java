@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Endpoints for managing the signed-in user's fixed obligations. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

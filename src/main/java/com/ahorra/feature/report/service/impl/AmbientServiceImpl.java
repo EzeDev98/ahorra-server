@@ -23,6 +23,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
+/** Combines today's confirmed and pending spend with the usual spend and the period verdict. */
 @Service
 public class AmbientServiceImpl implements AmbientService {
 
@@ -70,10 +71,8 @@ public class AmbientServiceImpl implements AmbientService {
 
         BigDecimal provisional = confirmed.add(pending);
 
-        // Precomputed once a day and cached; confirmed and pending above stay live.
         UsualSpend usual = aggregateCache.usualSpend(userId, today);
 
-        // Verdict and variance use confirmed spend only.
         ReportVerdict verdict;
         BigDecimal periodVariance = null;
         BigDecimal periodBaseline = null;

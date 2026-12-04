@@ -35,13 +35,13 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/** Confirms pending entries into the ledger, and discards or restores them. */
 @Slf4j
 @Service
 public class PendingEntryServiceImpl implements PendingEntryService {
 
     private static final int MAX_VENDOR_LENGTH = 255;
     private static final int MAX_LEDGER_DESCRIPTION_LENGTH = 500;
-    /** Must stay below the NUMERIC(15,2) ceiling of the total_amount column. */
     private static final BigDecimal MAX_TOTAL = new BigDecimal("10000000000000");
 
     private final PendingEntryRepository pendingEntryRepository;

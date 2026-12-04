@@ -18,29 +18,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Central exception-to-HTTP-response translation.
- * <p>
- * Most exceptions in this application map 1:1 to an HTTP status with no
- * special handling: no custom message, no logging, no extra
- * {@code ProblemDetail} properties. Those are one-line entries in
- * {@link #SIMPLE_STATUS_MAPPINGS}, resolved by a single handler.
- * <p>
- * Exceptions with real custom behavior — a display title, server-side
- * logging, or extra {@code ProblemDetail} properties — keep their own
- * explicit handler below.
- */
+/** Turns every exception the application throws into an HTTP error response. */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    /**
-     * Registry of exceptions that map straight to an HTTP status using
-     * {@code ex.getMessage()} as the detail, with no other behavior.
-     * Adding a new exception in this category is a one-line entry here —
-     * no new handler method needed.
-     */
     private static final Map<Class<? extends RuntimeException>, HttpStatus> SIMPLE_STATUS_MAPPINGS = Map.ofEntries(
             Map.entry(UserNotFoundException.class, HttpStatus.NOT_FOUND),
             Map.entry(AuthenticationException.class, HttpStatus.UNAUTHORIZED),
@@ -63,9 +46,6 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleMappedRuntimeException(RuntimeException ex) {
         HttpStatus status = SIMPLE_STATUS_MAPPINGS.get(ex.getClass());
         if (status == null) {
-            // Not one of our recognized, simply-mapped exceptions (e.g. an
-            // NPE or other unexpected bug) — fall back to exactly the same
-            // handling as any other unanticipated error.
             return buildUnexpectedErrorResponse(ex);
         }
         return ProblemDetail.forStatusAndDetail(status, ex.getMessage());
@@ -97,16 +77,6 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
-    /**
-     * Catches any DataAccessException that escapes uncaught from anywhere
-     * in the app - connection pool exhaustion, CannotCreateTransactionException
-     * when Postgres itself is unreachable, query timeouts, etc. - including
-     * the exact window KeepAliveJob#pingDatabase exists to shrink. Without
-     * this, that kind of infrastructure failure surfaces as a misleading
-     * 500 ("something is broken in your request") instead of a 503 ("the
-     * service itself is temporarily down"). Same reasoning as
-     * internal-auth-server's identical handler.
-     */
     @ExceptionHandler(DataAccessException.class)
     public ProblemDetail handleDataAccessException(DataAccessException ex) {
         log.error("Database connectivity failure", ex);
@@ -116,7 +86,6 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
-    /** Bean-validation failures on @Valid request bodies: 400 with one message per field. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new LinkedHashMap<>();
@@ -127,7 +96,6 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
-    /** Unreadable JSON body, or a path/query value of the wrong type (for example a bad date). */
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
     public ProblemDetail handleUnreadableInput(Exception ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "The request could not be read or has an invalid value");

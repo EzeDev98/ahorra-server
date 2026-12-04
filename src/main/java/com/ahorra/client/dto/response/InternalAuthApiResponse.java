@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+/** The envelope internal-auth-server wraps around every response. */
 @Data
 @Builder
 @NoArgsConstructor

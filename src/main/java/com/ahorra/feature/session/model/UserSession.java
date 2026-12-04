@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+/** One sign-in session of a user, with its token, state and the reason it ended. */
 @Getter
 @Setter
 @NoArgsConstructor

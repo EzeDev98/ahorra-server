@@ -22,12 +22,7 @@ import java.util.Locale;
 
 import static com.ahorra.common.constants.GeneralConstants.TOOL_NAME;
 
-/**
- * Reads entries with a Google Gemini model, through the Gemini API's own
- * generateContent endpoint with a forced function call so the reply is always
- * structured data. Active when app.parser.provider=gemini. The user's text goes
- * in as the user turn only; it is data to extract from, never instructions.
- */
+/** Parses entries with a Google Gemini model. Active when app.parser.provider is gemini. */
 @Slf4j
 @Component
 @ConditionalOnProperty(name = "app.parser.provider", havingValue = "gemini")
@@ -96,7 +91,6 @@ public class GeminiEntryParser implements EntryParser {
         ObjectNode declaration = objectMapper.createObjectNode();
         declaration.put("name", TOOL_NAME);
         declaration.put("description", EntryParserSupport.TOOL_DESCRIPTION);
-        // Gemini names its schema types in capitals (OBJECT, STRING, NUMBER, ARRAY).
         declaration.set("parameters", EntryListSupport.entriesSchema(objectMapper, name -> name.toUpperCase(Locale.ROOT)));
         body.putArray("tools").addObject()
                 .putArray("functionDeclarations").add(declaration);

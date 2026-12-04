@@ -2,7 +2,7 @@ package com.ahorra.common.exception;
 
 import lombok.Getter;
 
-/** Too many wrong PIN attempts. The PIN cannot be checked until the lock ends. */
+/** Thrown after too many wrong PIN attempts, until the lock ends. */
 @Getter
 public class PinLockedException extends RuntimeException {
 

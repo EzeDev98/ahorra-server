@@ -8,6 +8,7 @@ import com.ahorra.client.service.InternalAuthClient;
 import com.ahorra.feature.phoneverification.service.PhoneVerificationService;
 import org.springframework.stereotype.Service;
 
+/** Passes phone verification requests to internal-auth-server. */
 @Service
 public class PhoneVerificationServiceImpl implements PhoneVerificationService {
 

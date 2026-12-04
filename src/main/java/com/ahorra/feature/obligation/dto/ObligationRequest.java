@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-/** The body of POST /obligations: a new fixed obligation, active from the start. */
+/** Body of POST /obligations: a new fixed obligation. */
 public record ObligationRequest(
         @NotBlank(message = "name is required")
         @Size(max = 60, message = "name is too long (max 60 characters)")

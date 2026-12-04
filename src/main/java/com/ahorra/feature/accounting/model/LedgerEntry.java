@@ -12,11 +12,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * A posted double-entry transaction (the header). Its lines live in
- * {@link TransactionEntry}. Only confirmed entries ever reach this table;
- * pending/unconfirmed input is staged elsewhere.
- */
+/** The header of a posted double-entry transaction. */
 @Getter
 @Setter
 @Entity
@@ -32,11 +28,9 @@ public class LedgerEntry {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    /** Optional category tag for the whole transaction. */
     @Column(name = "category_id")
     private Long categoryId;
 
-    /** The calendar day the transaction belongs to (drives day-close and reporting). */
     @Column(name = "entry_date", nullable = false)
     private LocalDate entryDate;
 

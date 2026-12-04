@@ -10,6 +10,7 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/** OpenAPI metadata and the bearer token scheme shown in Swagger UI. */
 @Configuration
 public class SwaggerCustomConfig {
 

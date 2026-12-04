@@ -21,12 +21,7 @@ import org.springframework.web.client.RestTemplate;
 
 import static com.ahorra.common.constants.GeneralConstants.TOOL_NAME;
 
-/**
- * Reads entries with a Mistral model, through Mistral's chat completions API
- * with a forced function call so the reply is always structured data.
- * Active when app.parser.provider=mistral. The user's text goes in as the user
- * message only; it is data to extract from, never instructions.
- */
+/** Parses entries with a Mistral model. Active when app.parser.provider is mistral. */
 @Slf4j
 @Component
 @ConditionalOnProperty(name = "app.parser.provider", havingValue = "mistral")
@@ -103,7 +98,6 @@ public class MistralEntryParser implements EntryParser {
                 .put("type", "function")
                 .set("function", function);
 
-        // Mistral forces a tool call with "any"; there is only the one tool.
         body.put("tool_choice", "any");
 
         return body.toString();

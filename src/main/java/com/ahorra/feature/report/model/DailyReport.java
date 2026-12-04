@@ -20,11 +20,7 @@ import java.util.List;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_PRECISION;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/**
- * The stored report for one user's closed day. One row per user per day. It is
- * a frozen snapshot: nothing here is ever recalculated after it is written.
- * NO_ENTRIES rows carry only the summary text; STANDARD rows carry everything.
- */
+/** The stored report for one user's closed day. It is never recalculated once written. */
 @Getter
 @Setter
 @Entity
@@ -47,7 +43,6 @@ public class DailyReport {
     @Column(name = "kind", nullable = false, length = 20)
     private ReportKind kind;
 
-    /** The one-paragraph narrative (or the fixed no-entries wording). */
     @Column(name = "summary_text", nullable = false, length = 1000)
     private String summaryText;
 

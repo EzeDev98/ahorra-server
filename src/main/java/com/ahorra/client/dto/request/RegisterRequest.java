@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** New account details sent to internal-auth-server on registration. */
 @Getter
 @Setter
 @NoArgsConstructor

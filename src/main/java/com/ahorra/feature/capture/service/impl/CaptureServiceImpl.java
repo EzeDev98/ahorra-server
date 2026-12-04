@@ -38,11 +38,7 @@ import java.util.Optional;
 
 import static com.ahorra.common.constants.GeneralConstants.*;
 
-/**
- * NOTE: deliberately NOT @Transactional. The raw entry must be committed
- * before the (slow) LLM call so it survives a failed parse, and no database
- * connection is held open while waiting on the network.
- */
+/** Saves the raw entry, calls the parser outside any transaction and stages the validated result. */
 @Slf4j
 @Service
 public class CaptureServiceImpl implements CaptureService {
@@ -77,7 +73,6 @@ public class CaptureServiceImpl implements CaptureService {
         this.zone = ZoneId.of(timezone);
     }
 
-    /** One note can describe several separate events; each becomes its own pending entry. */
     private static final int MAX_ENTRIES_PER_NOTE = 10;
 
     @Override
@@ -91,26 +86,21 @@ public class CaptureServiceImpl implements CaptureService {
         }
         String clientRequestId = normalizeClientRequestId(request.clientRequestId());
 
-        // Forced-resolution gate: unconfirmed past days (or past the evening cutoff) block new capture.
         dayGateService.assertNotGated(userId);
 
-        // 1. Persist exactly what the user said (or find it again on a retry).
         RawEntry raw = findOrCreateRaw(userId, request.source(), text, clientRequestId);
 
-        // 2. Idempotent replay: this input already produced its pending entries.
         List<PendingEntry> existing = pendingEntryRepository.findAllByRawEntryIdOrderByIdAsc(raw.getId());
         if (!existing.isEmpty()) {
             return existing.stream().map(this::toResponse).toList();
         }
 
-        // A retry of a previously failed parse starts from a clean status.
         if (raw.getStatus() != CaptureStatus.RECEIVED) {
             raw.setStatus(CaptureStatus.RECEIVED);
             raw.setFailureReason(null);
             raw = rawEntryRepository.save(raw);
         }
 
-        // 3. Parse + validate + stage. Any failure is recorded on the raw entry.
         try {
             LocalDate today = LocalDate.now(zone);
             List<LookupItem> accounts = lookupCache.captureAccounts(userId);

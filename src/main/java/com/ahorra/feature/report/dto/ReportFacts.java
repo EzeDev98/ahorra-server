@@ -10,11 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Every number in a report, computed deterministically in the backend. The
- * narrative is written from these and may not contain anything else.
- * The income-related fields are null when no income was set for the day.
- */
+/** Every number in a report, computed by the server before any text is written. */
 public record ReportFacts(
         LocalDate day,
         int entryCount,
@@ -38,10 +34,6 @@ public record ReportFacts(
         List<CategoryLine> periodCategories
 ) {
 
-    /**
-     * The set of numbers a narrative is allowed to contain, normalised (no commas,
-     * no trailing zeros), so that anything else in it can be rejected.
-     */
     public Set<String> allowedNumbers() {
         Set<String> allowed = new HashSet<>(Set.of("0", "100"));
         List<BigDecimal> values = new ArrayList<>();

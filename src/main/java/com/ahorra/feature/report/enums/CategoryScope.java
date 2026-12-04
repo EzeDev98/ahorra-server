@@ -1,8 +1,7 @@
 package com.ahorra.feature.report.enums;
 
+/** Whether a report category line covers the day or the whole period. */
 public enum CategoryScope {
-    /** The single day's spend by category. */
     DAY,
-    /** The whole income period so far, including each category's share of any excess. */
     PERIOD
 }

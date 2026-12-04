@@ -9,10 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
-/**
- * One browser or installed app that can receive the daily nudge. The endpoint is the push service's address for the
- * device; p256dh and auth are the keys the browser gave for encrypting what is sent to it.
- */
+/** One browser or installed app that can receive the daily reminder. */
 @Getter
 @Setter
 @Entity

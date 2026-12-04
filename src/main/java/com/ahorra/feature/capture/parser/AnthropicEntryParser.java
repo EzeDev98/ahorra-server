@@ -24,11 +24,7 @@ import java.util.List;
 import static com.ahorra.common.constants.GeneralConstants.API_VERSION;
 import static com.ahorra.common.constants.GeneralConstants.TOOL_NAME;
 
-/**
- * Calls the Anthropic Messages API with a forced tool call so the reply is
- * always structured data. The user's text is passed as the user message only;
- * it is treated as data to extract from, never as instructions.
- */
+/** Parses entries with the Anthropic Messages API, using a forced tool call for structured output. */
 @Slf4j
 @Component
 @ConditionalOnProperty(name = "app.parser.provider", havingValue = "anthropic", matchIfMissing = true)
@@ -50,7 +46,6 @@ public class AnthropicEntryParser implements EntryParser {
         this.model = model;
         this.baseUrl = baseUrl;
 
-        // Own client with timeouts: an LLM call must never hang a request thread.
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofSeconds(5));
         factory.setReadTimeout(Duration.ofSeconds(timeoutSeconds));

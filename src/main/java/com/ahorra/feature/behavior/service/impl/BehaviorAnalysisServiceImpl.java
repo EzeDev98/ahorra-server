@@ -43,6 +43,7 @@ import java.util.stream.Collectors;
 
 import static com.ahorra.common.constants.GeneralConstants.*;
 
+/** Recomputes baselines and habits from closed days and calculates the weekly trend. */
 @Service
 public class BehaviorAnalysisServiceImpl implements BehaviorAnalysisService {
 
@@ -92,7 +93,6 @@ public class BehaviorAnalysisServiceImpl implements BehaviorAnalysisService {
                     .merge(row.day(), row.amount(), BigDecimal::add);
         }
 
-        // Zero-filled series over the closed days, so a quiet day counts as a real zero.
         Map<Long, List<DaySpend>> series = new LinkedHashMap<>();
         series.put(BehaviorScope.TOTAL, closed);
         byCategory.forEach((key, perDay) -> series.put(key, closed.stream()
@@ -154,7 +154,6 @@ public class BehaviorAnalysisServiceImpl implements BehaviorAnalysisService {
             saveHabit(userId, key, name, signal.get());
         });
 
-        // A habit that no longer meets the rules is kept, but marked lapsed.
         for (DetectedHabit existing : habitRepository.findAllByUserId(userId)) {
             if (!detected.contains(existing.getCategoryId()) && existing.getStatus() == HabitStatus.ACTIVE) {
                 existing.setStatus(HabitStatus.LAPSED);
@@ -222,7 +221,6 @@ public class BehaviorAnalysisServiceImpl implements BehaviorAnalysisService {
         return trendAnalyzer.analyze(weeklyRatioPercents);
     }
 
-    /** The lower-bound income for a period, scaled to one week. */
     private double weeklyIncomeBaseline(IncomeHistory income) {
         double periodDays = switch (income.getPeriodType()) {
             case DAILY -> 1;

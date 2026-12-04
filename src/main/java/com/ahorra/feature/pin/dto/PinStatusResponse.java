@@ -3,7 +3,7 @@ package com.ahorra.feature.pin.dto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-/** Where the user's PIN stands. {@code retryAfterSeconds} is 0 unless the PIN is locked. */
+/** Whether the user has a PIN, and how long it stays locked if it is locked. */
 @Getter
 @AllArgsConstructor
 public class PinStatusResponse {

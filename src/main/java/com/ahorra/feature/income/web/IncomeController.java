@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Endpoints for reading and setting the signed-in user's income. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

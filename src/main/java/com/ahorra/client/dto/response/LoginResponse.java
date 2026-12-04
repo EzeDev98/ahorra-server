@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Tokens and user details returned to the client on sign-in or token refresh. */
 @Getter
 @Setter
 @NoArgsConstructor

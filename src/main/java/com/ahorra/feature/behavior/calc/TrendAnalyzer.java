@@ -7,17 +7,12 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Layer 3: trend over up to 8 weekly windows. The input is each week's spend as a
- * percentage of that week's income baseline, oldest first. A least-squares line
- * gives the change in percentage points per week.
- */
+/** Fits a least-squares line to weekly spend as a share of income to find the trend. */
 @Component
 public class TrendAnalyzer {
 
     public static final int MIN_WEEKS = 6;
 
-    /** Percentage points per week that count as a real move. */
     static final double SLOPE_THRESHOLD = 0.5;
 
     public record TrendResult(TrendDirection direction,

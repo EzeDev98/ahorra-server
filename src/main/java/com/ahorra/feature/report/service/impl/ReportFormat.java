@@ -4,7 +4,7 @@ import com.ahorra.common.money.MoneyUtils;
 
 import java.math.BigDecimal;
 
-/** Shared number formatting for report text, so amounts read the same everywhere. */
+/** Shared number formatting for report text. */
 public final class ReportFormat {
 
     private static final String CURRENCY = "₦";

@@ -9,10 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
-/**
- * Provides each user's default accounts, creating them on first use so the
- * user never has to set up a chart of accounts.
- */
+/** Provides each user's default accounts, creating them on first use. */
 @Service
 @RequiredArgsConstructor
 public class SystemAccountService {

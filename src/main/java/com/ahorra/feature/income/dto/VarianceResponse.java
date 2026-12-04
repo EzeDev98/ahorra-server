@@ -6,11 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * variance = spend - baseline, where baseline is the income range's lower bound.
- * Negative means under the baseline; positive means over it. Numbers only: the
- * wording of any verdict belongs to the report layer.
- */
+/** Spend against the income baseline for the period. Negative variance means under the baseline. */
 public record VarianceResponse(
         LocalDate asOf,
         PeriodType periodType,

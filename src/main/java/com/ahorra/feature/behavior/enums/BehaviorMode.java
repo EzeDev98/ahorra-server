@@ -1,8 +1,7 @@
 package com.ahorra.feature.behavior.enums;
 
+/** Whether there is enough history to judge spending or only to observe it. */
 public enum BehaviorMode {
-    /** Fewer than 30 closed days: data is shown, no behavioral judgments are made. */
     OBSERVATION,
-    /** 30 or more closed days: habits, trend and unusual-day signals are on. */
     JUDGMENT
 }

@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Phone number and OTP sent to internal-auth-server for checking. */
 @Getter
 @Setter
 @NoArgsConstructor

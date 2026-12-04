@@ -6,10 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * In OBSERVATION mode habits is empty and trend, todayZScore and todayUnusual
- * are null. Baselines are always included.
- */
+/** The user's baselines, habits, trend and how unusual today's spend is. */
 public record BehaviorOverview(
         LocalDate asOf,
         BehaviorMode mode,

@@ -9,11 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Gives each user a starting set of categories the first time they are needed, so the
- * parse step and the client's category picker always have something to work with.
- * The user's own categories are never touched: nothing is added once any exist.
- */
+/** Gives each user a starting set of categories the first time they are needed. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -35,7 +31,6 @@ public class DefaultCategoryService {
 
     private final CategoryRepository categoryRepository;
 
-    /** Creates the default categories for a user who has none. Safe to call again and from parallel requests. */
     public void ensureDefaults(Long userId) {
         if (!categoryRepository.findAllByUserIdAndActiveTrue(userId).isEmpty()) {
             return;
@@ -52,7 +47,6 @@ public class DefaultCategoryService {
             try {
                 categoryRepository.save(category);
             } catch (DataIntegrityViolationException e) {
-                // A parallel request created the same category first; the unique (user, name) index kept it to one.
                 log.debug("Default category '{}' already created for user {}", name, userId);
             }
         }

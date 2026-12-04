@@ -4,7 +4,7 @@ import com.ahorra.feature.day.enums.GateReason;
 
 import java.time.LocalDate;
 
-/** Whether the user must clear pending entries before continuing, and which day to clear. */
+/** Whether the user must clear pending entries before continuing, and for which day. */
 public record DayGate(boolean gated, GateReason reason, LocalDate day, int otherDaysRemaining) {
 
     public static DayGate open() {

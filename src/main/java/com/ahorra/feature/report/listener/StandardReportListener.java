@@ -8,11 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-/**
- * Generates the day's report once the close has committed, so the model call
- * never runs inside (or delays) the day-close transaction. A failure here is
- * logged and left for the nightly backfill to pick up.
- */
+/** Generates the day's report after the close has committed. */
 @Slf4j
 @Component
 @RequiredArgsConstructor

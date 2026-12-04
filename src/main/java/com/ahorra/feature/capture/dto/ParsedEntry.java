@@ -2,10 +2,7 @@ package com.ahorra.feature.capture.dto;
 
 import java.util.List;
 
-/**
- * Raw, UNVALIDATED output of the LLM parser. Everything here is untrusted
- * text until ParsedEntryValidator has checked it.
- */
+/** Raw, unvalidated output of the entry parser. */
 public record ParsedEntry(
         String flow,
         String entryDate,

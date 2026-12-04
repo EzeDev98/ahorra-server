@@ -11,6 +11,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
+/** A registered Ahorra user, linked to their internal-auth-server identity. */
 @Getter
 @Setter
 @Entity

@@ -6,7 +6,7 @@ import com.ahorra.feature.report.enums.ReportVerdict;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Compact row for history lists. Fetch the day for the full report. */
+/** Compact report row for history lists. */
 public record DailyReportSummary(
         LocalDate date,
         ReportKind kind,

@@ -33,10 +33,7 @@ import java.util.stream.Collectors;
 import static com.ahorra.common.constants.GeneralConstants.HUNDRED;
 import static com.ahorra.common.constants.GeneralConstants.UNCATEGORIZED;
 
-/**
- * All figures are computed here in code from confirmed ledger data. Nothing
- * pending is counted, so an unreviewed misparse cannot distort the judgment.
- */
+/** Calculates variance and the category breakdown from confirmed ledger data only. */
 @Service
 public class VarianceServiceImpl implements VarianceService {
 
@@ -99,11 +96,6 @@ public class VarianceServiceImpl implements VarianceService {
         return new CategoryBreakdown(row.categoryId(), name, amount, share, attributedExcess);
     }
 
-    /**
-     * DAILY: the day itself. WEEKLY: Monday to Sunday. MONTHLY: the calendar
-     * month. CUSTOM: consecutive blocks of N days counted from the income
-     * record's start date.
-     */
     private Period periodFor(IncomeHistory income, LocalDate day) {
         return switch (income.getPeriodType()) {
             case DAILY -> new Period(day, day);

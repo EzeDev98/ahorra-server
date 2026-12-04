@@ -43,12 +43,7 @@ import java.util.stream.Collectors;
 
 import static com.ahorra.common.constants.GeneralConstants.*;
 
-/**
- * Not @Transactional as a whole, on purpose: the model call is slow and must not
- * hold a database connection. Reads run normally and the final write runs in its
- * own new transaction, which also makes it commit correctly when this is called
- * from an after-commit listener.
- */
+/** Computes a closed day's facts, gets the paragraph written and stores the report. */
 @Slf4j
 @Service
 public class DailyReportServiceImpl implements DailyReportService {
@@ -104,7 +99,6 @@ public class DailyReportServiceImpl implements DailyReportService {
         if (reportRepository.existsByUserIdAndReportDate(userId, day)) {
             return;
         }
-        // Gated on the day-close: no report for a day that has not closed.
         if (!dayStateRepository.existsByUserIdAndDayDateAndStatus(userId, day, DayStatus.CLOSED)) {
             return;
         }
@@ -148,7 +142,6 @@ public class DailyReportServiceImpl implements DailyReportService {
         try {
             variance = varianceService.variance(userId, day);
         } catch (EntityNotFoundException ex) {
-            // No income was set for that day; the report simply has nothing to compare against.
         }
         ReportVerdict verdict = variance == null ? ReportVerdict.NO_INCOME_SET : verdictCalculator.verdict(variance);
 
@@ -199,7 +192,6 @@ public class DailyReportServiceImpl implements DailyReportService {
                 .toList();
     }
 
-    /** One deterministic line: the biggest driver of the overspend if over, otherwise the day's biggest category. */
     private String buildInsight(VarianceResponse variance, List<CategoryLine> periodLines, List<CategoryLine> dayLines, BigDecimal daySpend) {
         if (variance != null && MoneyUtils.isPositive(variance.variance()) && !periodLines.isEmpty()) {
             CategoryLine top = periodLines.get(0);

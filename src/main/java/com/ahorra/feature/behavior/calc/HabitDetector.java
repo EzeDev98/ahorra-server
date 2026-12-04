@@ -10,11 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Layer 2: habit detection. A habit is a recurring, low-variance pattern in one
- * category, not a single-day spike. Input is that category's zero-filled series
- * of closed days (oldest first), normally the last 56 days.
- */
+/** Detects habits: recurring, low-variance spending in one category. */
 @Component
 public class HabitDetector {
 
@@ -46,13 +42,11 @@ public class HabitDetector {
             return Optional.empty();
         }
 
-        // Frequency: how often it happens.
         double frequencyPerWeek = activeDays.size() / (totalDays / (double) DAYS_PER_WEEK);
         if (frequencyPerWeek < MIN_PER_WEEK) {
             return Optional.empty();
         }
 
-        // Regularity of amount: low coefficient of variation across the active days.
         double meanActiveSpend = activeDays.stream()
                 .mapToDouble(day -> day.spend().doubleValue())
                 .average()
@@ -71,7 +65,6 @@ public class HabitDetector {
             return Optional.empty();
         }
 
-        // Regularity over time: present in most weeks, not one burst.
         int weekCount = totalDays / DAYS_PER_WEEK;
         List<DaySpend> daysInWholeWeeks = series.subList(totalDays - weekCount * DAYS_PER_WEEK, totalDays);
         double[] weeklySpend = new double[weekCount];
@@ -94,7 +87,6 @@ public class HabitDetector {
             return Optional.empty();
         }
 
-        // Direction: compare weekly spend in the first half with the second half.
         int weeksPerHalf = weekCount / 2;
         double firstHalfSpend = 0;
         double secondHalfSpend = 0;

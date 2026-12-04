@@ -25,14 +25,7 @@ import static com.ahorra.common.constants.GeneralConstants.MAX_PIN_ATTEMPTS;
 import static com.ahorra.common.constants.GeneralConstants.PIN_LOCK_MINUTES;
 import static com.ahorra.common.constants.GeneralConstants.PIN_RESET_WINDOW_MINUTES;
 
-/**
- * The PIN only guards access to the app screen; it does not protect data on the
- * server, where the session token already decides access. Wrong attempts are
- * counted here, so a locked PIN stays locked whichever device is used.
- * <p>
- * Methods that count a wrong attempt must not roll back when they throw, or the
- * count would be lost. That is what {@code noRollbackFor} is for.
- */
+/** Stores the PIN as a hash, counts wrong attempts and locks the PIN after too many. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -137,7 +130,6 @@ public class PinServiceImpl implements PinService {
                 .orElseThrow(() -> new BadRequestException("No PIN is set."));
     }
 
-    /** Throws when the PIN is locked or wrong; counts the wrong attempt and locks at the limit. */
     private void checkPin(UserPin pin, String rawPin) {
         long wait = remainingLockSeconds(pin);
         if (wait > 0) {

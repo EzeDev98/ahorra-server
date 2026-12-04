@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Tokens and user details internal-auth-server returns on sign-in. */
 @Getter
 @Setter
 @NoArgsConstructor

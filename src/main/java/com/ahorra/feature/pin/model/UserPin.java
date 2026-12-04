@@ -11,11 +11,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
-/**
- * The app-lock PIN of one user. A separate table keyed by the user id, so the
- * hash never travels with the {@code User} record, and so a user without a PIN
- * simply has no row.
- */
+/** The app-lock PIN of one user, kept in its own table keyed by the user id. */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -36,7 +32,6 @@ public class UserPin {
     @Column(name = "locked_until")
     private LocalDateTime lockedUntil;
 
-    /** Set on every successful sign-in. Lets a forgotten PIN be replaced right after signing in again. */
     @Column(name = "login_verified_at")
     private LocalDateTime loginVerifiedAt;
 

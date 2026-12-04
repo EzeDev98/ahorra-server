@@ -2,7 +2,7 @@ package com.ahorra.common.exception;
 
 import lombok.Getter;
 
-/** The PIN supplied does not match. Carries how many tries are left before the PIN locks. */
+/** Thrown when a PIN does not match. Carries how many tries are left before the PIN locks. */
 @Getter
 public class IncorrectPinException extends RuntimeException {
 

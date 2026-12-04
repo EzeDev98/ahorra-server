@@ -1,9 +1,6 @@
 package com.ahorra.feature.accounting.enums;
 
-/**
- * The five standard classes of account in a chart of accounts.
- * ASSET covers both cash and bank accounts.
- */
+/** The five standard classes of account in a chart of accounts. */
 public enum AccountType {
     ASSET(true),
     EXPENSE(true),
@@ -17,7 +14,6 @@ public enum AccountType {
         this.debitNormal = debitNormal;
     }
 
-    /** True when a debit increases this account's balance, false when a credit does. */
     public boolean isDebitNormal() {
         return debitNormal;
     }

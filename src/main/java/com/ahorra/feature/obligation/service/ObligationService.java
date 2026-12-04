@@ -6,6 +6,7 @@ import com.ahorra.feature.obligation.dto.UpdateObligationRequest;
 
 import java.util.List;
 
+/** Lists, creates, updates and deletes a user's fixed obligations. */
 public interface ObligationService {
 
     List<ObligationResponse> list(Long userId);

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-/** Clears the cached usual-spend figure once a day-close has committed. */
+/** Clears the cached usual-spend figure after a day closes. */
 @Component
 public class AmbientCacheEvictListener {
 

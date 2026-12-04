@@ -17,6 +17,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 
+/** Loads stored reports and maps them to response objects. */
 @Service
 public class ReportQueryServiceImpl implements ReportQueryService {
 

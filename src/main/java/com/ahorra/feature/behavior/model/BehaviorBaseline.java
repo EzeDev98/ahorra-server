@@ -15,11 +15,7 @@ import java.time.LocalDateTime;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_PRECISION;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/**
- * Rolling mean and standard deviation of daily spend for one category, window
- * and day type. Recomputed and updated in place; zero-spend closed days count
- * as real zero data points.
- */
+/** Rolling mean and standard deviation of daily spend for one category, window and day type. */
 @Getter
 @Setter
 @Entity
@@ -35,7 +31,6 @@ public class BehaviorBaseline {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    /** A real category id, or a BehaviorScope sentinel. */
     @Column(name = "category_id", nullable = false)
     private Long categoryId;
 
@@ -52,11 +47,9 @@ public class BehaviorBaseline {
     @Column(name = "std_dev", nullable = false, precision = MONETARY_PRECISION, scale = MONETARY_SCALE)
     private BigDecimal stdDev;
 
-    /** Closed days that went into this row. */
     @Column(name = "sample_days", nullable = false)
     private int sampleDays;
 
-    /** min(days observed / 30, 1). */
     @Column(name = "confidence", nullable = false, precision = 4, scale = 3)
     private BigDecimal confidence;
 

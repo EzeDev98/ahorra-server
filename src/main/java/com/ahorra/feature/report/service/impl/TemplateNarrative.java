@@ -6,11 +6,7 @@ import com.ahorra.feature.report.dto.ReportFacts;
 import com.ahorra.feature.report.enums.ReportVerdict;
 import org.springframework.stereotype.Component;
 
-/**
- * The paragraph used when the model is unavailable or its output fails the
- * number check. Purely descriptive: it states the figures and lets the reader
- * draw their own conclusion.
- */
+/** The paragraph used when the model is unavailable or its output fails the number check. */
 @Component
 public class TemplateNarrative {
 

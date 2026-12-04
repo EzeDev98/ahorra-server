@@ -6,11 +6,7 @@ import com.ahorra.feature.day.enums.GateReason;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * What the client needs on every app open. When gated, {@code pending} holds only
- * the cards for {@code day}; when not gated it holds all outstanding cards
- * (the soft nudge).
- */
+/** The gate state and pending cards the client needs each time the app opens. */
 public record DayStatusResponse(
         boolean gated,
         GateReason reason,

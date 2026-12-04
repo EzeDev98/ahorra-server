@@ -9,11 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/**
- * The one daily nudge. Each evening, before the hard gate and the day close, every user with the reminder on and
- * entries still waiting for confirmation gets a single notification. Users with nothing waiting get nothing. The words
- * describe; they never judge. One user failing never stops the rest.
- */
+/** Evening job that notifies users who have the reminder on and entries still waiting. */
 @Slf4j
 @Component
 @RequiredArgsConstructor

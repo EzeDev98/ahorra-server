@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_PRECISION;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/** One line item of a pending entry, e.g. "egg" 300.00. */
+/** One line item of a pending entry. */
 @Getter
 @Setter
 @Entity

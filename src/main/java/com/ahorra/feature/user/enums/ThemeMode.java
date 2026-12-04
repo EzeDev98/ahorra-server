@@ -1,6 +1,6 @@
 package com.ahorra.feature.user.enums;
 
-/** The appearance a user can choose. SYSTEM follows the device's light or dark setting. */
+/** The appearance a user can choose. SYSTEM follows the device setting. */
 public enum ThemeMode {
     SYSTEM,
     LIGHT,

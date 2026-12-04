@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+/** Endpoints for signing in and refreshing an access token. */
 @Slf4j
 @RestController
 @RequestMapping("${app.title}")
@@ -51,9 +52,6 @@ public class AuthController {
         LoginResponse loginResponse = authService.login(username, password);
 
         if (loginResponse.isMfaRequired()) {
-            // No access token was issued yet - internal-auth-server is
-            // waiting on a follow-up OTP verification call this endpoint
-            // does not implement. Nothing to open a local session with.
             return ResponseEntity.ok(loginResponse);
         }
 

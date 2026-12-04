@@ -11,7 +11,7 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Read-only spend history for the behavior layers. Only days that have spend appear. */
+/** Read-only spend history per category and day, used by the behavior analysis. */
 public interface BehaviorSpendRepository extends JpaRepository<TransactionEntry, Long> {
 
     @Query("""

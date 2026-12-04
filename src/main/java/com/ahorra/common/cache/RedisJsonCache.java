@@ -13,10 +13,7 @@ import java.time.Duration;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Small JSON cache over Redis. It fails open: if Redis is down or a value cannot
- * be read, the caller gets an empty result and falls back to the database.
- */
+/** Small JSON cache over Redis that returns an empty result when Redis is down or a value is unreadable. */
 @Slf4j
 @Component
 public class RedisJsonCache {

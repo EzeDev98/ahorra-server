@@ -9,10 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
-/**
- * A note can describe several separate spend or income events, so the providers are asked for
- * { "entries": [ ... ] }, each element shaped like EntryParserSupport.entrySchema.
- */
+/** Schema and reader for a reply that holds several entries from one note. */
 final class EntryListSupport {
 
     private EntryListSupport() {
@@ -22,12 +19,10 @@ final class EntryListSupport {
         return wrap(objectMapper, EntryParserSupport.entrySchema(objectMapper), UnaryOperator.identity());
     }
 
-    /** For a provider that has already adjusted the single-entry schema (Groq allows null for optional strings). */
     static ObjectNode entriesSchema(ObjectMapper objectMapper, ObjectNode entrySchema) {
         return wrap(objectMapper, entrySchema, UnaryOperator.identity());
     }
 
-    /** Same, with each type name passed through typeName first (Gemini wants OBJECT, ARRAY and so on). */
     static ObjectNode entriesSchema(ObjectMapper objectMapper, UnaryOperator<String> typeName) {
         return wrap(objectMapper, EntryParserSupport.entrySchema(objectMapper, typeName), typeName);
     }
@@ -43,7 +38,6 @@ final class EntryListSupport {
         return schema;
     }
 
-    /** Reads { entries: [...] }. A model that answers with one bare entry is still understood. */
     static List<ParsedEntry> toParsedEntries(JsonNode input) {
         List<ParsedEntry> parsed = new ArrayList<>();
         JsonNode entries = input.path("entries");

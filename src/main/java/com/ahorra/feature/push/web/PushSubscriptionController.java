@@ -10,6 +10,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/** Endpoints for push subscriptions and the daily reminder setting. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

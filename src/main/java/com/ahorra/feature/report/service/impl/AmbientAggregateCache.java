@@ -14,11 +14,7 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * The 30-day "usual daily spend" behind the ambient endpoint. It only changes when
- * a day closes, so it is computed once per user per day and evicted on day-close.
- * The key carries the date, so a new day never reads yesterday's value.
- */
+/** Caches each user's 30-day usual daily spend until the next day closes. */
 @Service
 public class AmbientAggregateCache {
 
@@ -49,7 +45,6 @@ public class AmbientAggregateCache {
         return fresh;
     }
 
-    /** Drops today's and tomorrow's entries (a close can land just after midnight). */
     public void evict(Long userId) {
         LocalDate today = LocalDate.now(zone);
         cache.evict(key(userId, today));

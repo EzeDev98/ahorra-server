@@ -13,11 +13,7 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
-/**
- * The 11:59pm close-check. For each user it evaluates today and any day still
- * missed: clean days close (their summary can fire), days with unconfirmed
- * entries are suspended. One user failing never stops the rest.
- */
+/** Nightly job that closes clean days and suspends days with unconfirmed entries, for every user. */
 @Slf4j
 @Component
 @RequiredArgsConstructor

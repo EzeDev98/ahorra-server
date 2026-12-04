@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-/** The body of PUT /obligations/{id}: the whole obligation again, including whether it is active. */
+/** Body of PUT /obligations/{id}: the whole obligation, including whether it is active. */
 public record UpdateObligationRequest(
         @NotBlank(message = "name is required")
         @Size(max = 60, message = "name is too long (max 60 characters)")

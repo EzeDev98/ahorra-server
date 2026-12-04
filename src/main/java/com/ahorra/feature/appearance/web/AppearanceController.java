@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/** Endpoints for reading and saving the signed-in user's theme. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

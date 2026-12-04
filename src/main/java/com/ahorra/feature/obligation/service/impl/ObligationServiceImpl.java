@@ -20,6 +20,7 @@ import java.util.List;
 import static com.ahorra.common.constants.GeneralConstants.MAX_AMOUNT;
 import static com.ahorra.common.constants.GeneralConstants.MAX_OBLIGATIONS;
 
+/** Lists, creates, updates and deletes fixed obligations, up to a per-user limit. */
 @Slf4j
 @Service
 @RequiredArgsConstructor

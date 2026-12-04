@@ -5,6 +5,7 @@ import com.ahorra.feature.behavior.enums.TrendDirection;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/** One detected habit as shown to the client. */
 public record HabitView(
         String description,
         BigDecimal frequencyPerWeek,

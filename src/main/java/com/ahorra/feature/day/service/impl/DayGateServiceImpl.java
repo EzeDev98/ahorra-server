@@ -18,11 +18,7 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.List;
 
-/**
- * The gate is derived from live data on every call, never from a stored flag,
- * so it cannot be sidestepped by a missed job, going offline, or force-quitting.
- * The oldest day with unconfirmed entries always comes first.
- */
+/** Works out the gate from live data on every call, oldest unconfirmed day first. */
 @Service
 public class DayGateServiceImpl implements DayGateService {
 

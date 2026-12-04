@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Endpoints for listing, confirming, discarding and restoring pending entries. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

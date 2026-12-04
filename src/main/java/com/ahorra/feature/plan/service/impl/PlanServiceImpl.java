@@ -27,15 +27,10 @@ import java.util.List;
 
 import static com.ahorra.feature.plan.service.impl.PlanPolicy.*;
 
-/**
- * Splits the lower bound of the person's income 50/30/20 over the income period. Fixed obligations are taken out of
- * the Needs share, so what is left of it is the room for everyday needs. From day 30 the split seen in confirmed
- * entries is returned beside the targets; the targets themselves never move.
- */
+/** Splits the lower bound of the user's income 50/30/20 and takes fixed obligations out of needs. */
 @Service
 public class PlanServiceImpl implements PlanService {
 
-    /** Average days in a month, used to turn a monthly obligation into a period amount when the period is not a month. */
     private static final BigDecimal AVERAGE_MONTH_DAYS = new BigDecimal("30.4375");
 
     private final VarianceService varianceService;
@@ -94,10 +89,8 @@ public class PlanServiceImpl implements PlanService {
                 MoneyUtils.isGreaterThan(obligations, needsTarget), buckets);
     }
 
-    /** Active obligations, each turned into what falls due over one income period. */
     private BigDecimal obligationsForPeriod(Long userId, PeriodType periodType, int daysInPeriod) {
         BigDecimal days = BigDecimal.valueOf(daysInPeriod);
-        // A calendar-month period holds exactly one monthly obligation, however many days the month has.
         BigDecimal monthDays = periodType == PeriodType.MONTHLY ? days : AVERAGE_MONTH_DAYS;
 
         BigDecimal total = BigDecimal.ZERO;
@@ -120,7 +113,6 @@ public class PlanServiceImpl implements PlanService {
         };
     }
 
-    /** The day the account started: the start of the earliest income record, which is set to the registration day. */
     private LocalDate accountStart(Long userId, LocalDate today) {
         List<IncomeHistory> history = incomeHistoryRepository.findAllByUserIdOrderByEffectiveFromDesc(userId);
         if (history.isEmpty()) {

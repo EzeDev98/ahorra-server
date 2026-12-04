@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
+/** Writes the JSON 403 response for a request the caller is not allowed to make. */
 @Component
 public class CustomAccessDenied implements AccessDeniedHandler {
 

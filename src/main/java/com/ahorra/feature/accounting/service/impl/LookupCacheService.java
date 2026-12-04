@@ -13,13 +13,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Cached copy of the names the AI parse step matches against: the user's active
- * asset accounts and active categories. Entries expire after a few minutes, and
- * anything that changes accounts or categories should call evict(userId).
- * A snapshot with no accounts is never cached, so a brand-new user does not get
- * stuck with an empty list.
- */
+/** Cached names of a user's active asset accounts and categories, used when parsing entries. */
 @Service
 public class LookupCacheService {
 

@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Refresh token sent to internal-auth-server in exchange for a new access token. */
 @Getter
 @Setter
 @NoArgsConstructor

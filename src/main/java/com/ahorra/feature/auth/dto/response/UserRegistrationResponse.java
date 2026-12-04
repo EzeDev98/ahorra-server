@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Result returned after a registration attempt. */
 @Getter
 @Setter
 @AllArgsConstructor

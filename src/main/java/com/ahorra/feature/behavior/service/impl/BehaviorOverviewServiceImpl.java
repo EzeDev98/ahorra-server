@@ -40,6 +40,7 @@ import java.util.stream.Collectors;
 
 import static com.ahorra.common.constants.GeneralConstants.*;
 
+/** Assembles baselines, habits, trend and today's z-score into the behavior overview. */
 @Service
 public class BehaviorOverviewServiceImpl implements BehaviorOverviewService {
 
@@ -134,7 +135,6 @@ public class BehaviorOverviewServiceImpl implements BehaviorOverviewService {
         return new TrendView(result.direction(), result.slopePerWeek(), result.latestRatioPercent(), result.weeksUsed(), above);
     }
 
-    /** The day type whose baseline row matches this calendar day (weekday or weekend). */
     private DayType dayTypeOf(LocalDate day) {
         return DayType.WEEKEND.matches(day) ? DayType.WEEKEND : DayType.WEEKDAY;
     }

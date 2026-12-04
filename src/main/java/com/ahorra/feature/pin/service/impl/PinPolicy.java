@@ -14,7 +14,6 @@ public class PinPolicy {
     private static final Set<String> COMMON = Set.of(
             "123456", "654321", "123123", "112233", "121212", "696969", "159753", "123321");
 
-    /** Rejects a malformed, unconfirmed or guessable PIN. */
     public void assertAcceptable(String pin, String confirmPin) {
         assertFormat(pin);
         if (!pin.equals(confirmPin)) {
@@ -25,7 +24,6 @@ public class PinPolicy {
         }
     }
 
-    /** Rejects a PIN that is missing or not exactly six digits. */
     public void assertFormat(String pin) {
         if (pin == null || !pin.matches("\\d{" + PIN_LENGTH + "}")) {
             throw new BadRequestException("PIN must be exactly " + PIN_LENGTH + " digits");

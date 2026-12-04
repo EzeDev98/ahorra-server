@@ -11,13 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Self-service phone verification via SMS OTP. Mapped onto the
- * "/phone-number/verify" and "/phone-number/resend-verification" paths
- * WebSecurityConfig already permits publicly - a newly registered or
- * phone-unverified user hitting this flow by definition has no bearer
- * token yet, so both endpoints must stay open.
- */
+/** Public endpoints for verifying a phone number by SMS OTP and resending the OTP. */
 @RestController
 @RequestMapping("${app.title}/phone-number")
 @Tag(name = "Phone Verification API", description = "Account phone-number verification via SMS OTP")

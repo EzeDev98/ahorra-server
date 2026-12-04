@@ -16,7 +16,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/** Builds confirmation-card responses, looking category/account names up in one batch per list. */
+/** Builds confirmation card responses, looking up category and account names in one batch. */
 @Component
 @RequiredArgsConstructor
 public class PendingEntryMapper {

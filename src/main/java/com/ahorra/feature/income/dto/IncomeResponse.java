@@ -5,7 +5,7 @@ import com.ahorra.feature.accounting.enums.PeriodType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** One income record. effectiveTo is exclusive and null for the current record. */
+/** One income record. The end date is exclusive and null for the current record. */
 public record IncomeResponse(
         Long id,
         BigDecimal minAmount,

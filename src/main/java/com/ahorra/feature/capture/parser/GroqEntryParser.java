@@ -21,18 +21,12 @@ import org.springframework.web.client.RestTemplate;
 
 import static com.ahorra.common.constants.GeneralConstants.TOOL_NAME;
 
-/**
- * Reads entries with a Groq model, through Groq's OpenAI-style chat completions
- * API with a forced function call so the reply is always structured data.
- * Active when app.parser.provider=groq. The user's text goes in as the user
- * message only; it is data to extract from, never instructions.
- */
+/** Parses entries with a Groq model. Active when app.parser.provider is groq. */
 @Slf4j
 @Component
 @ConditionalOnProperty(name = "app.parser.provider", havingValue = "groq")
 public class GroqEntryParser implements EntryParser {
 
-    /** Groq checks tool arguments against the schema and rejects null for a string; the model sends null for fields the note did not state. */
     private static ObjectNode allowNullOptionals(ObjectNode schema) {
         JsonNode required = schema.path("required");
         ObjectNode props = (ObjectNode) schema.get("properties");

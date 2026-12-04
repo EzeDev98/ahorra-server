@@ -1,6 +1,6 @@
 package com.ahorra.feature.plan.enums;
 
-/** STARTER: the generic split, for the first days. OBSERVED: the person's own split is shown beside it. */
+/** Whether the plan shows only the starter split or the user's observed split beside it. */
 public enum PlanPhase {
     STARTER,
     OBSERVED

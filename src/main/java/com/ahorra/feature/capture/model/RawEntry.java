@@ -11,11 +11,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
-/**
- * The user's spoken/typed input, stored exactly as received. Written before
- * any parsing happens so nothing the user said is ever lost, and kept as the
- * audit trail for whatever gets parsed from it.
- */
+/** The user's typed or spoken input, stored exactly as received before any parsing. */
 @Getter
 @Setter
 @Entity
@@ -45,7 +41,6 @@ public class RawEntry {
     @Column(name = "failure_reason", length = 500)
     private String failureReason;
 
-    /** Optional client-supplied key making capture retries idempotent. */
     @Column(name = "client_request_id", length = 100)
     private String clientRequestId;
 

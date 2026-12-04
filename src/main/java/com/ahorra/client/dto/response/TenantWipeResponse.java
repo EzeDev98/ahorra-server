@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import java.util.Map;
 
+/** Per-table delete counts internal-auth-server returns after a wipe. */
 @Getter
 @Setter
 @NoArgsConstructor

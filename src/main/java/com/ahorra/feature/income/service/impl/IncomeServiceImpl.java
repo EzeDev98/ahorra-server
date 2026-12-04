@@ -28,6 +28,7 @@ import static com.ahorra.common.constants.GeneralConstants.MAX_AMOUNT;
 import static com.ahorra.common.constants.GeneralConstants.MAX_CUSTOM_PERIOD_DAYS;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
+/** Validates a new income range, closes the current record and adds the new one. */
 @Slf4j
 @Service
 public class IncomeServiceImpl implements IncomeService {
@@ -65,8 +66,6 @@ public class IncomeServiceImpl implements IncomeService {
         LocalDate today = LocalDate.now(zone);
         Optional<IncomeHistory> current = incomeHistoryRepository.findByUserIdAndEffectiveToIsNull(userId);
 
-        // Same-day correction: nothing can have been reported under a record
-        // created today, so fixing it in place loses no history.
         if (current.isPresent() && createdToday(current.get(), today)) {
             IncomeHistory record = current.get();
             record.setMinAmount(candidate.getMinAmount());
@@ -80,8 +79,6 @@ public class IncomeServiceImpl implements IncomeService {
         if (current.isPresent()) {
             IncomeHistory old = current.get();
             old.setEffectiveTo(today);
-            // Flush now so the old record is closed before the new one is inserted
-            // (only one open record per user is allowed).
             incomeHistoryRepository.saveAndFlush(old);
         } else {
             from = firstEffectiveDate(userId, today);
@@ -134,7 +131,6 @@ public class IncomeServiceImpl implements IncomeService {
         return record;
     }
 
-    /** The first record starts on the registration day so every day since has income coverage. */
     private LocalDate firstEffectiveDate(Long userId, LocalDate today) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));

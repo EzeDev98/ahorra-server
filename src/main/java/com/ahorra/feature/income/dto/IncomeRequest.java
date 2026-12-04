@@ -8,10 +8,7 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-/**
- * The user's stated income range for a period. periodLength (in days) is only
- * used, and required, when periodType is CUSTOM.
- */
+/** The user's stated income range for a period. */
 public record IncomeRequest(
         @NotNull(message = "minAmount is required")
         @DecimalMin(value = "0.00", message = "minAmount cannot be negative")

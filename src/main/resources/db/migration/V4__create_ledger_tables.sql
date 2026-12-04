@@ -23,9 +23,6 @@ CREATE TABLE transaction_entries (
 CREATE INDEX ix_transaction_entries_ledger_entry_id ON transaction_entries (ledger_entry_id);
 CREATE INDEX ix_transaction_entries_account_id ON transaction_entries (account_id);
 
--- Schema-level double-entry guard: at commit time, every ledger entry touched
--- must have total debits equal to total credits. Deferred so that all lines of
--- an entry can be inserted first and checked once.
 CREATE OR REPLACE FUNCTION check_ledger_entry_balanced() RETURNS TRIGGER AS $$
 DECLARE
     target_id    BIGINT;

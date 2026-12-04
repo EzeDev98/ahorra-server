@@ -17,11 +17,7 @@ import java.security.Security;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Sends one notification to a user's devices through the browsers' push services, signed with the server's VAPID key.
- * With no key configured it does nothing, so a missing key never breaks the rest of the app. A device the push
- * service says is gone (404 or 410) is removed.
- */
+/** Sends a notification to a user's devices through web push, signed with the server's VAPID key. */
 @Slf4j
 @Service
 public class PushSender {
@@ -66,7 +62,6 @@ public class PushSender {
         return pushService != null;
     }
 
-    /** Sends the title and body to every device the user has. Returns how many devices accepted it. */
     @Transactional
     public int send(Long userId, String title, String body) {
         if (pushService == null) {

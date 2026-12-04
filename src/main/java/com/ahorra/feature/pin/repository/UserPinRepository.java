@@ -9,9 +9,9 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
 
+/** Database access for user PINs. */
 public interface UserPinRepository extends JpaRepository<UserPin, Long> {
 
-    /** Row-locked read, so concurrent wrong attempts cannot slip past the attempt counter. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from UserPin p where p.userId = :userId")
     Optional<UserPin> findForUpdate(@Param("userId") Long userId);

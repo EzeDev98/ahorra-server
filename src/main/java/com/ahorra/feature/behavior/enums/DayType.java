@@ -3,12 +3,12 @@ package com.ahorra.feature.behavior.enums;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
+/** The kind of day a baseline covers: all days, weekdays or weekends. */
 public enum DayType {
     ALL,
     WEEKDAY,
     WEEKEND;
 
-    /** Whether a calendar day belongs to this segment. ALL matches everything. */
     public boolean matches(LocalDate day) {
         DayOfWeek d = day.getDayOfWeek();
         boolean weekend = d == DayOfWeek.SATURDAY || d == DayOfWeek.SUNDAY;

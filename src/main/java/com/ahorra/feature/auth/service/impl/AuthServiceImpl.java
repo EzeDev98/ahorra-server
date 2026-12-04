@@ -9,6 +9,7 @@ import com.ahorra.client.service.InternalAuthClient;
 import com.ahorra.feature.auth.service.AuthService;
 import org.springframework.stereotype.Component;
 
+/** Signs users in and refreshes tokens through internal-auth-server. */
 @Component
 public class AuthServiceImpl implements AuthService {
 

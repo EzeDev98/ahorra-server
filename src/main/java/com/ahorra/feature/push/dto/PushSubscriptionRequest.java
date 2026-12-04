@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-/** The browser's PushSubscription.toJSON(): the device's endpoint and its two keys. */
+/** A browser push subscription: the device's endpoint and its two keys. */
 public record PushSubscriptionRequest(
         @NotBlank(message = "endpoint is required")
         @Size(max = 512, message = "endpoint is too long (max 512 characters)")

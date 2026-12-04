@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 
+/** Limits how many requests one key may make within a time window. */
 @Service
 @RequiredArgsConstructor
 public class RateLimiterService {

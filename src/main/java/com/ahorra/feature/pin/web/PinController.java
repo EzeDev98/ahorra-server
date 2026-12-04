@@ -18,10 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
-/**
- * Authenticated by the default rule in WebSecurityConfig (no permitAll entry).
- * Verify and remove are POSTs on purpose: a PIN must never travel in a URL.
- */
+/** Endpoints for the signed-in user's app-lock PIN. */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("${app.title}/pin")

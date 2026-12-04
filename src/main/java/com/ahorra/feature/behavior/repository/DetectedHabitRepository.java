@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
+/** Database access for detected habits. */
 public interface DetectedHabitRepository extends JpaRepository<DetectedHabit, Long> {
 
     Optional<DetectedHabit> findByUserIdAndCategoryId(Long userId, Long categoryId);

@@ -7,11 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * The spending plan for the income period that contains today. basis is the lower bound of the stated income.
- * planDay counts from the day the account started (1 on that day); the observed split appears once it passes
- * starterDays. Numbers only: the wording belongs to the client.
- */
+/** The spending plan for the income period that contains today. */
 public record PlanResponse(
         PlanPhase phase,
         int planDay,

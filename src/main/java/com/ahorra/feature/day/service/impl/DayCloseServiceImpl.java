@@ -22,6 +22,7 @@ import java.time.ZoneId;
 import java.util.HashSet;
 import java.util.Set;
 
+/** Evaluates each open day, closes or suspends it and publishes an event when it closes. */
 @Slf4j
 @Service
 public class DayCloseServiceImpl implements DayCloseService {
@@ -49,7 +50,6 @@ public class DayCloseServiceImpl implements DayCloseService {
     public void catchUp(Long userId, LocalDate through) {
         Set<LocalDate> pendingDays = new HashSet<>(pendingEntryRepository.findEntryDatesByStatus(userId, PendingStatus.PENDING));
 
-        // 1. Suspended days whose backlog is now cleared close retroactively.
         for (DayState suspended : dayStateRepository.findAllByUserIdAndStatus(userId, DayStatus.SUSPENDED)) {
             if (!pendingDays.contains(suspended.getDayDate())) {
                 suspended.setStatus(DayStatus.CLOSED);
@@ -60,7 +60,6 @@ public class DayCloseServiceImpl implements DayCloseService {
             }
         }
 
-        // 2. Evaluate every day that has no row yet, oldest first.
         LocalDate next = dayStateRepository.findTopByUserIdOrderByDayDateDesc(userId)
                 .map(dayState -> dayState.getDayDate().plusDays(1))
                 .orElseGet(() -> firstDay(userId));

@@ -7,10 +7,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Optional edits sent with a confirm. A null field means "leave as is".
- * Sending no body at all confirms the entry exactly as parsed.
- */
+/** Optional edits sent when confirming a pending entry. A null field leaves the value as parsed. */
 public record ConfirmRequest(
         FlowDirection flow,
         LocalDate entryDate,

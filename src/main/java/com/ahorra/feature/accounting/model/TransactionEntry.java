@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_PRECISION;
 import static com.ahorra.common.money.MoneyConfig.MONETARY_SCALE;
 
-/** One debit or credit line of a {@link LedgerEntry}. Amounts are always positive. */
+/** One debit or credit line of a ledger entry. */
 @Getter
 @Setter
 @Entity

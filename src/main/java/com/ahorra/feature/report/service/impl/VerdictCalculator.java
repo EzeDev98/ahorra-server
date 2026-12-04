@@ -7,16 +7,10 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
-/**
- * The single definition of over / on-track / under, shared by the daily report
- * and the ambient strip. Judged against the lower-bound baseline: OVER when
- * spending has already passed it, or runs more than the tolerance above the
- * pace the baseline implies; UNDER when more than the tolerance below that pace.
- */
+/** The single definition of over, on track and under, shared by the daily report and the ambient total. */
 @Component
 public class VerdictCalculator {
 
-    /** Tolerance around the expected pace. Tune here. */
     static final BigDecimal UPPER = new BigDecimal("1.10");
     static final BigDecimal LOWER = new BigDecimal("0.90");
 

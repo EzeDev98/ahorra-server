@@ -7,13 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Locale;
 
-/**
- * Role checks for @PreAuthorize expressions, e.g.
- * {@code @PreAuthorize("@rolesEvaluator.isAdmin(authentication)")}.
- * <p>
- * The JWT roles converter lowercases every role it reads, so the configured admin
- * role is lowercased here too. If no admin role is configured, nobody is an admin.
- */
+/** Role checks used in PreAuthorize expressions. */
 @Component("rolesEvaluator")
 public class RolesEvaluator {
 

@@ -6,7 +6,6 @@ import com.ahorra.client.dto.response.RegisterResponse;
 import com.ahorra.client.service.InternalAuthClient;
 import com.ahorra.common.exception.RegistrationException;
 import com.ahorra.common.exception.UserAlreadyExistsException;
-import com.ahorra.common.util.UniqueValueGeneratorService;
 import com.ahorra.feature.auth.dto.request.RegistrationRequest;
 import com.ahorra.feature.auth.dto.response.UserRegistrationResponse;
 import com.ahorra.feature.auth.service.impl.RegistrationValidator;
@@ -28,6 +27,7 @@ import java.util.Optional;
 
 import static com.ahorra.common.constants.GeneralConstants.DATE_FORMAT;
 
+/** Registers a user with internal-auth-server and creates the local record, undoing both on failure. */
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -36,8 +36,6 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
 
     private final RegistrationValidator registrationValidator;
-
-    private final UniqueValueGeneratorService uniqueValueGeneratorService;
 
     private final InternalAuthClient authClient;
 
@@ -78,12 +76,6 @@ public class UserServiceImpl implements UserService {
             User user = createUser(request, response.getInternalAuthUserId());
             return new UserRegistrationResponse(user.getUsername(), HttpServletResponse.SC_CREATED, "User registered successfully. Check your Mailbox or SMS for the verification code.");
         } catch (RuntimeException ex) {
-            // Anything that fails here happens AFTER internal-auth-server has
-            // already created the account and sent its verification OTP - if
-            // this isn't rolled back, the caller sees an error while a live,
-            // unusable account (with no local User row) sits on the other
-            // side. Every local-side failure gets this treatment now, not
-            // just the one exception type this used to be scoped to.
             log.error("Local user creation failed after internal-auth-server registration succeeded (internalAuthUserId={}) - rolling back", response.getInternalAuthUserId(), ex);
             authClient.deleteUser(response.getInternalAuthUserId());
             throw new RegistrationException("Registration failed, all changes have been rolled back: " + ex.getMessage());

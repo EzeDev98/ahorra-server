@@ -19,6 +19,5 @@ CREATE TABLE income_history (
 
 CREATE INDEX ix_income_history_user_from ON income_history (user_id, effective_from);
 
--- At most one open (current) income record per user.
 CREATE UNIQUE INDEX uk_income_history_one_current
     ON income_history (user_id) WHERE effective_to IS NULL;

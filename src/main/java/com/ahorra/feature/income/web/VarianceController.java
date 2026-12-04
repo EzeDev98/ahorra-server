@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 
+/** Endpoint that returns spend against the income baseline. */
 @AllArgsConstructor
 @RestController
 @RequestMapping("${app.title}")

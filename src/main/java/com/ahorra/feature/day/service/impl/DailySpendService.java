@@ -16,14 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * The daily spend series that averages and trends are built from. It returns
- * one value for EVERY closed day in the range, with 0.00 for days that had
- * nothing logged. Those zeros are genuine data points: leaving them out would
- * only ever average over days that had spending and inflate the "usual" figure.
- *
- * <p>Open and suspended days are excluded because they are not final yet.
- */
+/** Returns confirmed spend for every closed day in a range, with zero for days with nothing logged. */
 @Service
 @RequiredArgsConstructor
 public class DailySpendService {

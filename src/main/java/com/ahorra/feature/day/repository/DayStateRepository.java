@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+/** Database access for day states. */
 public interface DayStateRepository extends JpaRepository<DayState, Long> {
     Optional<DayState> findTopByUserIdOrderByDayDateDesc(Long userId);
     List<DayState> findAllByUserIdAndStatus(Long userId, DayStatus status);
@@ -17,7 +18,6 @@ public interface DayStateRepository extends JpaRepository<DayState, Long> {
     List<DayState> findAllByUserIdAndStatusAndDayDateBetweenOrderByDayDateAsc(
             Long userId, DayStatus status, LocalDate from, LocalDate to);
 
-    /** Days with the given status that have no stored report yet, oldest first. */
     @Query("""
             select s.dayDate from DayState s
             where s.userId = :userId and s.status = :status

@@ -8,6 +8,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+/** Reads and saves the theme stored on the user record. */
 @Service
 @RequiredArgsConstructor
 public class AppearanceServiceImpl implements AppearanceService {
