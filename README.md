@@ -395,7 +395,7 @@ git clone https://github.com/EzeDev98/ahorra-server.git
 cd ahorra-server
 ```
 
-1. Create a MySQL database named `ahorra_db`. The `dev` profile connects to `localhost:3306`; set your own username and password in `application-dev.properties`.
+1. Create a MySQL database named `ahorra_db`. The `dev` profile connects to `localhost:3306` as `MYSQL_USER` (default `root`) with `MYSQL_PASSWORD`.
 2. Start Redis on `localhost:6379`.
 3. Start internal-auth-server on port `5151`.
 4. Export the secrets the default setup needs:
