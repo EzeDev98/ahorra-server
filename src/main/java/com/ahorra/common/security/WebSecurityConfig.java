@@ -17,7 +17,8 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtDecoders;
+import org.springframework.security.oauth2.jwt.JwtValidators;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
@@ -78,7 +79,7 @@ public class WebSecurityConfig {
 
                         .requestMatchers(HttpMethod.POST, "/api/v1/password-reset/complete").permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/api/v1/keep-alive").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/keep-alive", "/api/v1/ready").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
 
@@ -165,7 +166,11 @@ public class WebSecurityConfig {
 
     @Bean
     public JwtDecoder jwtDecoder() {
-        return JwtDecoders.fromIssuerLocation(tokenIssuerUrl);
+        // Fetches the signing keys on first use instead of contacting internal-auth-server at startup,
+        // so this service can start while internal-auth-server is still waking up.
+        NimbusJwtDecoder decoder = NimbusJwtDecoder.withJwkSetUri(tokenIssuerUrl + "/oauth2/jwks").build();
+        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(tokenIssuerUrl));
+        return decoder;
     }
 
     @Bean

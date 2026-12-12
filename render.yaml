@@ -25,8 +25,6 @@ services:
           type: keyvalue
           name: ahorra-redis
           property: port
-      - key: BASE_URL
-        sync: false
       - key: INTERNAL_AUTH_ISSUER_URL
         sync: false
       - key: INTERNAL_AUTH_BASE_URL
